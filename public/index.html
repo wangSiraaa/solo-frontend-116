@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>水压脉动解谱工作台</title>
+  <!-- 首屏只加载：样式 + 总览外壳。解谱线程与绘图包在打开单机页后懒加载。 -->
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <h1>水压脉动解谱工作台</h1>
+      <span class="sub">混流式水轮机 · 六轨高频水压</span>
+    </div>
+    <div class="top-actions">
+      <span id="engineStatus" class="pill">解谱引擎未加载</span>
+      <button id="backBtn" class="btn ghost" hidden>← 机组总览</button>
+    </div>
+  </header>
+
+  <main id="app">
+    <!-- 冷开：仅机组总览卡 -->
+    <section id="overviewView" class="view">
+      <div class="section-head">
+        <h2>电厂机组总览</h2>
+        <p class="hint">点开单机解谱页后再懒加载解谱线程与波形绘图包。</p>
+      </div>
+      <div id="unitCards" class="unit-grid" aria-live="polite"></div>
+    </section>
+
+    <!-- 单机解谱页（懒加载） -->
+    <section id="detailView" class="view" hidden>
+      <div class="detail-head">
+        <div>
+          <h2 id="detailTitle">—</h2>
+          <div id="detailMeta" class="muted">—</div>
+        </div>
+        <div class="detail-tools">
+          <span id="transferBadge" class="badge" title="跨线搬运做法">—</span>
+          <label class="switch">
+            <input id="transferToggle" type="checkbox" checked />
+            <span>所有权移交（零复制）</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-label">特征主峰（尾水管-A 涡带）</div>
+          <div class="metric-value"><span id="peakHz">—</span><small> Hz</small></div>
+          <div id="peakSub" class="metric-sub">等待解谱…</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">当前机组</div>
+          <div class="metric-value small" id="currentUnit">—</div>
+          <div class="metric-sub" id="seqInfo">—</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">前台响应</div>
+          <div class="metric-value small"><span id="respMs">—</span><small> ms</small></div>
+          <div class="metric-sub">点击九十分位目标 &lt; 15 ms</div>
+        </div>
+      </div>
+
+      <div class="chart-wrap">
+        <canvas id="spectrumCanvas" width="920" height="340"></canvas>
+        <div id="chartPlaceholder" class="placeholder">波形绘图包加载中…</div>
+      </div>
+
+      <div class="unit-switcher" id="unitSwitcher"></div>
+
+      <div class="log-panel">
+        <h3>解谱流水</h3>
+        <ul id="eventLog" class="event-log"></ul>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
